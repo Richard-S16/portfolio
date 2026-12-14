@@ -33,6 +33,9 @@ export const ptBr: Dictionary = {
     progress: "Em desenvolvimento",
     benchmark:
       "Benchmark Bundlers é uma estrutura de benchmarks para ferramentas frontend no Windows. Trilhas separadas de SPA e Next.js preservam o contexto das comparações. Os resultados publicados são parciais; não há uma ferramenta vencedora declarada.",
+    privateProject: "Projeto privado",
+    sharePoint:
+      "Desenvolvi de ponta a ponta uma integração que permite consultar normas internas do SharePoint pelo ChatGPT, em linguagem natural.",
   },
   experience: {
     title: "Engenharia na Lenovo P&D",

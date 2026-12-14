@@ -1,0 +1,9 @@
+.sectionHeading {
+  margin-bottom: 40px;
+}
+
+@media (max-width: 720px) {
+  .sectionHeading {
+    margin-bottom: 28px;
+  }
+}

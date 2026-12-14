@@ -1,6 +1,7 @@
 .preview {
   --masthead: 76px;
   --quick: cubic-bezier(.23, 1, .32, 1);
+  --contact-focus-color: white;
   padding-bottom: 88px;
 }
 
@@ -27,7 +28,7 @@
 .masthead .brand { gap: 14px; width: fit-content; }
 .brand > span:first-child { font-size: 2rem; font-weight: 820; letter-spacing: -.04em; line-height: 1; }
 .brand > span:first-child span { color: var(--accent); }
-.masthead :global(.theme-toggle) { width: 44px; }
+.masthead { --theme-toggle-width: 44px; }
 
 .hero {
   min-height: calc(100svh - var(--masthead));
@@ -165,7 +166,6 @@
 .benchmark p { color: var(--muted); }
 .indexNote { padding-block: 22px; border-top: 1px solid var(--line); }
 .indexNote .benchmark { margin: 0; }
-.preview :global(.contact-band) a:focus-visible { outline-color: white; }
 
 .switcher {
   position: fixed;

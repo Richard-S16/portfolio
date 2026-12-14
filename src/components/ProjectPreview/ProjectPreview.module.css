@@ -1,0 +1,33 @@
+.projectPreview {
+  position: relative;
+  overflow: hidden;
+  background: #09090b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  border-radius: var(--preview-radius, 12px);
+  text-align: center;
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root[data-theme="dark"] .projectPreview[data-field="performance"] {
+  background: #2c2c32;
+  color: #e6e6eb;
+}
+:root[data-theme="dark"] .projectPreview[data-field="state"] {
+  background: #3d2529;
+  color: #f3c8cc;
+}
+:root[data-theme="dark"] .projectPreview[data-field="visualization"] {
+  background: #303138;
+  color: #e0e1e8;
+}
+
+.projectPreview img {
+  display: block;
+  width: 100%;
+  height: var(--preview-image-height, auto);
+  object-fit: contain;
+}

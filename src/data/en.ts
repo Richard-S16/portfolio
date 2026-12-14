@@ -38,6 +38,8 @@ export interface Dictionary {
     repository: string;
     progress: string;
     benchmark: string;
+    privateProject: string;
+    sharePoint: string;
   };
   experience: {
     title: string;
@@ -126,6 +128,9 @@ export const en: Dictionary = {
     progress: "In progress",
     benchmark:
       "Benchmark Bundlers is a Windows benchmark harness for frontend tooling. Separate SPA and Next.js tracks keep comparisons honest. Published results are partial; no overall winner is claimed.",
+    privateProject: "Private project",
+    sharePoint:
+      "I built an end-to-end integration that lets users look up internal SharePoint policies in ChatGPT using natural language.",
   },
   experience: {
     title: "Engineering at Lenovo R&D",

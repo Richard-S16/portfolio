@@ -1,0 +1,26 @@
+.about {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 120px;
+  border-top: 1px solid var(--line);
+}
+.aboutCopy {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+@media (max-width: 1100px) {
+  .about { gap: 60px; }
+}
+
+@media (max-width: 720px) {
+  .about {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .aboutCopy {
+    font-size: 14px;
+  }
+}

@@ -1,4 +1,4 @@
-import { HomePage } from "@/components/HomePage";
+import { HomePage } from "@/components/HomePage/HomePage";
 import { getDictionary } from "@/lib/dictionary";
 import { pageMetadata } from "@/lib/site";
 

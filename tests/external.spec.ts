@@ -52,7 +52,7 @@ test("resume link downloads a PDF in the browser", async ({ page }) => {
   test.setTimeout(60000);
   await page.goto("/");
   const downloadPromise = page.waitForEvent("download", { timeout: 45000 });
-  await page.locator(".header-resume").click();
+  await page.getByRole("banner").getByRole("link", { name: "Download resume" }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(/resume\.pdf$/i);
   expect(await download.failure()).toBeNull();

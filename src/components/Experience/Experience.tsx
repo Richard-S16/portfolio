@@ -2,21 +2,23 @@ import Image from "next/image";
 import { roles, lenovoProjects } from "@/data/portfolio";
 import { getDictionary } from "@/lib/dictionary";
 import { dateRange, type Locale } from "@/lib/site";
-import { Section } from "./Section";
+import { Section } from "@/components/Section/Section";
+import styles from "./Experience.module.css";
+import shared from "@/styles/shared.module.css";
 
 export function Experience({ locale }: { locale: Locale }) {
   const { experience: c } = getDictionary(locale);
   return (
-    <div className="experience-band">
+    <div className={styles.experienceBand}>
       <Section id="experience" title={c.title}>
-        <div className="career">
+        <div className={styles.career}>
           <h3>{c.tenure}</h3>
-          <ol className="timeline">
+          <ol className={styles.timeline}>
             {roles.map((role, i) => (
               <li key={role.title}>
                 <div>
                   <h4>{c.roleTitles[i]}</h4>
-                  <p className="date-range">
+                  <p className={shared.dateRange}>
                     {dateRange(
                       locale,
                       role.start,
@@ -29,15 +31,15 @@ export function Experience({ locale }: { locale: Locale }) {
             ))}
           </ol>
         </div>
-        <div className="lenovo-heading">
+        <div className={styles.lenovoHeading}>
           <h3>{c.projects}</h3>
           <p>{c.confidentiality}</p>
         </div>
-        <div className="lenovo-grid">
+        <div className={styles.lenovoGrid}>
           {lenovoProjects.map((p) => (
-            <article key={p.id} className="lenovo-project">
+            <article key={p.id} className={styles.lenovoProject}>
               <div
-                className="lenovo-thumbnail"
+                className={styles.lenovoThumbnail}
               >
                 <Image
                   {...p.image}
@@ -46,13 +48,13 @@ export function Experience({ locale }: { locale: Locale }) {
                 />
               </div>
               <div>
-                <p className="date-range">
+                <p className={shared.dateRange}>
                   {dateRange(locale, p.start, "end" in p ? p.end : undefined)}
                 </p>
                 <h4>{p.name}</h4>
-                <p>{c.items[p.id]}</p>
-                <p className="tech-list">{p.stack.join(" · ")}</p>
-                <span className="contribution">
+                <p className={styles.description}>{c.items[p.id]}</p>
+                <p className={`${shared.techList} ${styles.stack}`}>{p.stack.join(" · ")}</p>
+                <span className={styles.contribution}>
                   {c.contribution} · Lenovo R&D
                 </span>
               </div>

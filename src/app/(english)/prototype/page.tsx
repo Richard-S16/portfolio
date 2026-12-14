@@ -1,14 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { About } from "@/components/About";
-import { Arrow } from "@/components/Arrow";
-import { Contact } from "@/components/Contact";
-import { Experience } from "@/components/Experience";
-import { FeaturedWork } from "@/components/FeaturedWork";
-import { Footer } from "@/components/Footer";
-import { Skills } from "@/components/Skills";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { About } from "@/components/About/About";
+import { Arrow } from "@/components/Arrow/Arrow";
+import { Contact } from "@/components/Contact/Contact";
+import { Experience } from "@/components/Experience/Experience";
+import { FeaturedWork } from "@/components/FeaturedWork/FeaturedWork";
+import { Footer } from "@/components/Footer/Footer";
+import { Skills } from "@/components/Skills/Skills";
+import { ThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
+import shared from "@/styles/shared.module.css";
 import { projects } from "@/data/portfolio";
 import { getDictionary } from "@/lib/dictionary";
 import { site } from "@/lib/site";
@@ -44,7 +45,7 @@ function ProjectImage({ project, sizes, eager = false }: {
 function Editorial() {
   return (
     <>
-      <section className={`${s.hero} ${s.cover} wrap`} aria-labelledby="preview-title" data-enter>
+      <section className={`${s.hero} ${s.cover} ${shared.wrap}`} aria-labelledby="preview-title" data-enter>
         <div className={s.nameplate}>
           <h1 id="preview-title">Richard<br />Schmidt<span>.</span></h1>
           <div>
@@ -73,7 +74,7 @@ function Gallery() {
   return (
     <>
       <section className={s.stage} aria-labelledby="preview-title" data-enter>
-        <div className={`${s.hero} ${s.screening} wrap`}>
+        <div className={`${s.hero} ${s.screening} ${shared.wrap}`}>
           <div className={s.stageCopy}>
             <h1 id="preview-title">Inside<br />{" "}ArchLens<span>.</span></h1>
             <p>{d.projects.archlens.description}</p>
@@ -87,7 +88,7 @@ function Gallery() {
           </Link>
         </div>
       </section>
-      <section className={`${s.galleryWork} wrap`} id="work" aria-labelledby="gallery-work">
+      <section className={`${s.galleryWork} ${shared.wrap}`} id="work" aria-labelledby="gallery-work">
         <h2 id="gallery-work">More selected work</h2>
         <div className={s.galleryGrid}>
           {projects.filter((project) => project !== archlens).map((project) => (
@@ -117,7 +118,7 @@ function Benchmark() {
 
 function Index() {
   return (
-    <section className={`${s.hero} ${s.register} wrap`} id="work" aria-labelledby="preview-title" data-enter>
+    <section className={`${s.hero} ${s.register} ${shared.wrap}`} id="work" aria-labelledby="preview-title" data-enter>
       <div className={s.rail}>
         <h1 id="preview-title">Work<br />{" "}index<span>.</span></h1>
         <p>{d.hero.intro}</p>
@@ -156,9 +157,9 @@ export default async function Page({ searchParams }: {
 
   return (
     <div className={s.preview} id="top">
-      <a className="skip-link" href="#main">{d.nav.skip}</a>
+      <a className={shared.skipLink} href="#main">{d.nav.skip}</a>
       <header className={s.header}>
-        <div className={`${s.masthead} wrap`}>
+        <div className={`${s.masthead} ${shared.wrap}`}>
           <Link href="/" className={s.brand} aria-label="RS. Richard Schmidt, current portfolio">
             <span aria-hidden="true">RS<span>.</span></span>
             <span className={s.brandName}>Richard Schmidt</span>
@@ -178,7 +179,7 @@ export default async function Page({ searchParams }: {
         {index === 0 ? <Editorial /> : index === 1 ? <Gallery /> : (
           <>
             <Index />
-            <div className={`${s.indexNote} wrap`}><Benchmark /></div>
+            <div className={`${s.indexNote} ${shared.wrap}`}><Benchmark /></div>
           </>
         )}
         <Experience locale="en" />

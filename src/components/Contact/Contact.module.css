@@ -1,0 +1,100 @@
+.contactBand {
+  background: #b91f28;
+  color: #fff;
+}
+.contactBand a:focus-visible {
+  outline-color: var(--contact-focus-color, var(--accent));
+}
+.contact {
+  padding-block: 80px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 120px;
+  align-items: end;
+}
+.contact h2 {
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.15;
+}
+.contact p {
+  color: #ffe0e2;
+  font-size: 14px;
+  margin-top: 24px;
+  max-width: 410px;
+}
+.contactButton {
+  background: #fff;
+  color: #991923;
+  margin-top: 28px;
+}
+.contactEmail {
+  font-size: clamp(15px, 1.9vw, 23px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e17379;
+  padding-block: 16px;
+  gap: 16px;
+}
+.contactSocials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 16px;
+  font-size: 12px;
+}
+.contactSocials a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+}
+.contactSocials svg {
+  width: 14px;
+}
+.contactDetails > p {
+  font-size: 12px;
+  margin-top: 40px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contactButton:hover {
+    background: #ffe5e7;
+  }
+  .contact a:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 1100px) {
+  .contact { gap: 60px; }
+}
+
+@media (max-width: 720px) {
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-block: 56px;
+  }
+  .contact h2 {
+    font-size: 37px;
+  }
+  .contactDetails > p {
+    margin-top: 20px;
+  }
+  .contactEmail {
+    font-size: 18px;
+  }
+  .contactSocials {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .contactEmail {
+    font-size: 15px;
+  }
+  .contact h2 {
+    font-size: 32px;
+  }
+}

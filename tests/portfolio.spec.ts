@@ -18,24 +18,32 @@ for (const locale of ["en", "pt-br"] as const) {
       locale === "en" ? "en" : "pt-BR",
     );
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Richard Schmidt");
-    await expect(page.locator(".project-card")).toHaveCount(4);
-    await expect(page.locator(".lenovo-project")).toHaveCount(5);
-    const images = page.locator(".project-preview img, .lenovo-thumbnail img");
+    await expect(page.locator("#work article:has(img)")).toHaveCount(4);
+    await expect(page.locator("#experience article")).toHaveCount(5);
+    const images = page.locator("#work article img, #experience article img");
     await expect(images).toHaveCount(9);
     const dictionary = locale === "en" ? en : ptBr;
-    await expect(page.locator(".hero-role")).toHaveText(dictionary.hero.role);
-    await expect(page.locator(`.hero a[href="${prefix}/work/archlens"]`)).toHaveCount(0);
-    await expect(page.locator(".section-heading > p")).toHaveCount(0);
+    const privateProject = page.locator("#work article").filter({
+      has: page.getByRole("heading", { name: "MCP - SharePoint", exact: true }),
+    });
+    await expect(privateProject.getByText(dictionary.work.privateProject)).toBeVisible();
+    await expect(privateProject.getByText(dictionary.work.sharePoint)).toBeVisible();
+    await expect(privateProject.getByText("TypeScript · MCP")).toBeVisible();
+    await expect(privateProject.locator("a, img")).toHaveCount(0);
+    const hero = page.locator('[aria-labelledby="hero-title"]');
+    await expect(hero.getByText(dictionary.hero.role, { exact: true })).toBeVisible();
+    await expect(hero.locator(`a[href="${prefix}/work/archlens"]`)).toHaveCount(0);
+    await expect(page.locator("main h2 > p")).toHaveCount(0);
     for (const [slug, name, liveUrl] of [
       ["archlens", "ArchLens", "https://arch-lens-ai.vercel.app/"],
       ["core-web-vitals-playground", "Core Web Vitals Playground", "https://core-web-vitals-playground.vercel.app/"],
     ]) {
-      const card = page.locator("#work .project-card").filter({
+      const card = page.locator("#work article").filter({
         has: page.getByRole("link", { name, exact: true }),
       });
       const title = card.getByRole("link", { name, exact: true });
       await expect(title).toHaveAttribute("href", liveUrl);
-      await expect(card.locator(".preview-link")).toHaveAttribute("href", liveUrl);
+      await expect(card.locator("a:has(img)")).toHaveAttribute("href", liveUrl);
       await expect(card.getByRole("link", { name: dictionary.work.caseStudy }))
         .toHaveAttribute("href", `${prefix}/work/${slug}`);
     }
@@ -50,15 +58,15 @@ for (const locale of ["en", "pt-br"] as const) {
         img.complete && img.naturalWidth > 0,
       )).toBe(true);
     }
-    const thumbnailSize = await page.locator(".lenovo-thumbnail").first().boundingBox();
-    for (const panel of await page.locator(".project-card .project-preview, .lenovo-thumbnail").all()) {
+    const thumbnailSize = await page.locator("#experience article div:has(> img)").first().boundingBox();
+    for (const panel of await page.locator("#work article div:has(> img), #experience article div:has(> img)").all()) {
       const bounds = await panel.boundingBox();
       expect(bounds!.width).toBeGreaterThan(250);
       expect(bounds!.width / bounds!.height).toBeCloseTo(16 / 9, 1);
       expect(bounds!.width).toBeCloseTo(thumbnailSize!.width, 0);
       expect(bounds!.height).toBeCloseTo(thumbnailSize!.height, 0);
     }
-    await expect(page.locator(".timeline h4").first()).toHaveText(
+    await expect(page.locator("#experience ol h4").first()).toHaveText(
       locale === "en" ? "Software Engineer II" : "Engenheiro de Software II",
     );
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
@@ -79,9 +87,9 @@ for (const locale of ["en", "pt-br"] as const) {
     expect(accessibility.violations).toEqual([]);
     expect(errors).toEqual([]);
     const other = locale === "en" ? "/pt-br" : "/";
-    await page.locator(".language-switch").click();
-    await expect(page).toHaveURL(new URL(other, baseURL).toString());
-    await page.locator(".theme-toggle").click();
+    await page.locator("header a[hreflang]").click();
+    await page.waitForURL(new URL(other, baseURL).toString(), { waitUntil: "load" });
+    await page.getByRole("button", { name: (locale === "en" ? ptBr : en).nav.theme }).click();
     const otherTheme = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
@@ -95,7 +103,7 @@ for (const locale of ["en", "pt-br"] as const) {
       const response = await page.goto(`${prefix}/work/${project.slug}`);
       expect(response?.status()).toBe(200);
       await expect(page.locator("h1")).toHaveText(project.name);
-      const image = page.locator(".case-study > .project-preview img");
+      const image = page.locator("main img");
       await image.scrollIntoViewIfNeeded();
       await expect(image).toHaveAttribute("alt", (locale === "en" ? en : ptBr).projects[project.slug].imageAlt);
       await expect.poll(() => image.evaluate((img: HTMLImageElement) =>
@@ -107,11 +115,11 @@ for (const locale of ["en", "pt-br"] as const) {
         "lang",
         locale === "en" ? "en" : "pt-BR",
       );
-      await expect(page.locator(".case-sources a")).toHaveCount(
+      await expect(page.locator("main a:has(code)")).toHaveCount(
         project.sourcePaths.length,
       );
       const target = `${locale === "en" ? "/pt-br" : ""}/work/${project.slug}`;
-      await expect(page.locator(".language-switch")).toHaveAttribute(
+      await expect(page.locator("header a[hreflang]")).toHaveAttribute(
         "href",
         target,
       );
@@ -134,7 +142,7 @@ for (const locale of ["en", "pt-br"] as const) {
     const failures = await page.evaluate(() => {
       const problems: string[] = [];
       for (const element of document.querySelectorAll(
-        ".tech-list, .date-range, .hero-bottom, .site-footer",
+        '#work article > span, #work article h3 ~ p, #experience ol h4 + p, #experience article p, #expertise article p, #about p, [aria-labelledby="hero-title"] > div:last-child, footer',
       )) {
         if (parseFloat(getComputedStyle(element).fontSize) < 12)
           problems.push(
@@ -142,7 +150,7 @@ for (const locale of ["en", "pt-br"] as const) {
           );
       }
       for (const element of document.querySelectorAll(
-        ".timeline li > p, .lenovo-project p:not(.tech-list, .date-range), .expertise-grid p:not(.tech-list)",
+        "#experience ol li > p, #experience article h4 + p, #expertise article h3 + p",
       )) {
         if (parseFloat(getComputedStyle(element).fontSize) < 14)
           problems.push(
@@ -200,11 +208,11 @@ test("theme persists, follows system without a saved choice, and tolerates denie
   await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.locator(".theme-toggle").click();
+  await page.getByRole("button", { name: en.nav.theme }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.locator(".language-switch").click();
+  await page.locator("header a[hreflang]").click();
   // Locale changes cross root layouts and perform a full document navigation.
   await page.waitForURL("**/pt-br", { waitUntil: "load" });
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
@@ -226,7 +234,7 @@ test("theme persists, follows system without a saved choice, and tolerates denie
     });
   });
   await page.reload();
-  await page.locator(".theme-toggle").click();
+  await page.getByRole("button", { name: ptBr.nav.theme }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
@@ -236,13 +244,14 @@ test("keyboard access, mobile menu and narrow layout", async ({
 }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");
-  await expect(page.locator(".skip-link")).toBeFocused();
+  await expect(page.getByRole("link", { name: en.nav.skip })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#main$/);
   if (isMobile) {
-    await page.locator(".mobile-nav summary").click();
-    await expect(page.locator(".mobile-nav nav")).toBeVisible();
-    await page.locator('.mobile-nav a[href="/#contact"]').click();
+    await page.locator("header details summary").click();
+    const menu = page.getByRole("navigation", { name: en.nav.menu });
+    await expect(menu).toBeVisible();
+    await menu.getByRole("link", { name: en.nav.contact }).click();
     await expect(page).toHaveURL(/#contact$/);
   }
   for (const width of [320, 390, 768, 1024, 1440, 1496]) {
