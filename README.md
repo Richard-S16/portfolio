@@ -1,6 +1,6 @@
 # Richard Schmidt — Portfolio
 
-A bilingual engineering portfolio built with Next.js App Router, React, TypeScript, Tailwind CSS v4 and React Compiler. English is the default; Brazilian Portuguese has its own statically generated routes, metadata and date formatting.
+A bilingual engineering portfolio built with Next.js App Router, React, TypeScript, CSS Modules and React Compiler. English is the default; Brazilian Portuguese has its own statically generated routes, metadata and date formatting.
 
 ## Run locally
 
@@ -29,8 +29,8 @@ No environment variables, API keys, analytics, database or external form service
 | `src/lib/site.ts`                     | Production origin, public contact links, metadata and locale/date helpers |
 | `src/app/(english)`                   | English homepage and four generated case studies                          |
 | `src/app/pt-br`                       | Matching Portuguese routes                                                |
-| `src/components`                      | Server-rendered sections and small, scoped interactive components         |
-| `src/app/globals.css`                 | Tailwind import, light/dark tokens and responsive presentation            |
+| `src/components`                      | Sections, interactive components and their colocated CSS Modules         |
+| `src/app/globals.css`                 | Document reset, light/dark tokens and base styles                         |
 
 The `Dictionary` interface requires both locales to implement every copy key and every featured project. English URLs stay unprefixed; Portuguese mirrors them under `/pt-br`. The language switch preserves the current case study. Explicit language selection is intentional: no browser-language redirects.
 

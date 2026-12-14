@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import styles from "./ThemeToggle.module.css";
 
 export function ThemeToggle({ label }: { label: string }) {
   useEffect(() => {
@@ -40,7 +41,7 @@ export function ThemeToggle({ label }: { label: string }) {
   return (
     <button
       type="button"
-      className="theme-toggle"
+      className={styles.themeToggle}
       aria-label={label}
       title={label}
       onClick={toggle}

@@ -1,0 +1,70 @@
+.projectCard {
+  min-width: 0;
+}
+
+.cardPreview {
+  --preview-radius: 8px;
+  --preview-image-height: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.projectInfo {
+  padding-top: 24px;
+}
+
+.projectInfo h3 {
+  font-size: 22px;
+}
+.projectInfo h3 a {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.projectDescription {
+  margin-top: 12px;
+  max-width: 510px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.stack {
+  margin-top: 16px;
+}
+.projectLinks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  gap: 20px;
+  font-size: 12px;
+}
+.projectLinks a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+.projectLinks a:first-child {
+  font-weight: 650;
+}
+.projectLinks svg {
+  width: 15px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .projectLinks a:hover { color: var(--accent); }
+  .previewLink:hover .cardPreview { transform: translateY(-4px); }
+  .projectInfo h3 a:hover svg { transform: translate(3px, -2px); }
+}
+
+@media (max-width: 720px) {
+  .projectInfo {
+    padding-top: 20px;
+  }
+  .projectInfo h3 {
+    font-size: 21px;
+  }
+  .projectDescription {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,22 @@
+.themeToggle {
+  display: grid;
+  place-items: center;
+  width: var(--theme-toggle-width, 44px);
+  height: 44px;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  transition: background-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .themeToggle:hover {
+    background: var(--surface);
+  }
+}
+
+@media (max-width: 720px) {
+  .themeToggle {
+    width: var(--theme-toggle-width, 36px);
+  }
+}

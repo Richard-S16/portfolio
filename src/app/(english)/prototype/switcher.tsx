@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { Arrow } from "@/components/Arrow";
+import { Arrow } from "@/components/Arrow/Arrow";
 import { variants } from "./variants";
 import s from "./prototype.module.css";
 

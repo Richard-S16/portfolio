@@ -1,0 +1,206 @@
+.caseStudy {
+  padding-top: 40px;
+}
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  padding-block: 12px;
+}
+.caseHeading {
+  padding-block: 56px 40px;
+}
+.caseHeading h1 {
+  font-size: clamp(40px, 5.5vw, 76px);
+  max-width: 900px;
+}
+.caseHeading > p {
+  font-size: 20px;
+  color: var(--muted);
+  max-width: 720px;
+  margin-top: 24px;
+}
+.caseMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.backLink svg {
+  width: 16px;
+  height: 16px;
+}
+
+.caseBody {
+  padding-block: 64px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+}
+.caseBody h2 {
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+.caseBody p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 72ch;
+}
+.caseWide {
+  grid-column: 1 / -1;
+}
+.architectureFlow {
+  display: flex;
+  list-style: none;
+  padding: 24px 0;
+  margin: 0;
+  border-block: 1px solid var(--line);
+  gap: 20px;
+}
+.architectureFlow li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.architectureFlow li:last-child svg {
+  display: none;
+}
+.architectureFlow svg {
+  width: 16px;
+  color: var(--accent);
+}
+.decisionsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+}
+.decisionsGrid h3 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+.decisionsGrid p {
+  font-size: 14px;
+}
+.caseStatus {
+  padding: 32px;
+  background: var(--surface);
+  border-radius: 12px;
+}
+.caseStatus p {
+  max-width: 90ch;
+}
+.caseSources ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+.caseSources li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+}
+.caseSources code {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.caseSources svg {
+  width: 15px;
+}
+.nextProject {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 36px;
+  border-block: 1px solid var(--line);
+  margin-bottom: 56px;
+}
+.nextProject span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.nextProject strong {
+  font-size: clamp(21px, 3vw, 36px);
+  display: block;
+  color: var(--foreground);
+  font-weight: 500;
+  margin-top: 12px;
+  letter-spacing: -0.03em;
+}
+.nextProject > svg {
+  width: 35px;
+  height: 35px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .backLink:hover,
+  .caseSources a:hover {
+    color: var(--accent);
+  }
+  .nextProject:hover > svg { transform: translate(3px, -2px); }
+}
+
+@media (max-width: 720px) {
+  .caseStudy {
+    padding-top: 24px;
+  }
+  .caseHeading {
+    padding-block: 36px 32px;
+  }
+  .caseHeading h1 {
+    font-size: 41px;
+  }
+  .caseHeading > p {
+    font-size: 17px;
+    margin-top: 24px;
+  }
+  .caseMeta {
+    flex-direction: column;
+    align-items: start;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .caseBody {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-block: 48px;
+  }
+  .caseBody h2 {
+    font-size: 26px;
+  }
+  .architectureFlow {
+    flex-direction: column;
+    gap: 0;
+    padding-block: 8px;
+  }
+  .architectureFlow li {
+    padding-block: 16px;
+  }
+  .architectureFlow li:not(:last-child) {
+    border-bottom: 1px solid var(--line);
+  }
+  .architectureFlow svg {
+    transform: rotate(90deg);
+  }
+  .decisionsGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .caseStatus {
+    padding: 24px;
+  }
+  .caseSources code {
+    font-size: 12px;
+  }
+  .nextProject {
+    margin-bottom: 20px;
+  }
+}

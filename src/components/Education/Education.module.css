@@ -1,0 +1,25 @@
+.aboutDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.aboutDetails h3 {
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.aboutDetails p {
+  font-size: 14px;
+}
+.aboutDetails .degree {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 720px) {
+  .aboutDetails {
+    gap: 28px;
+  }
+}

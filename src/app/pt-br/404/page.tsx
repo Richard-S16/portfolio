@@ -1,4 +1,4 @@
-import { NotFoundContent } from "@/components/NotFoundContent";
+import { NotFoundContent } from "@/components/NotFoundContent/NotFoundContent";
 import { getDictionary } from "@/lib/dictionary";
 
 export const metadata = {

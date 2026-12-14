@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { projects } from "@/data/portfolio";
 import { getDictionary } from "@/lib/dictionary";
 import { pageMetadata } from "@/lib/site";
-import { CaseStudy } from "@/components/CaseStudy";
+import { CaseStudy } from "@/components/CaseStudy/CaseStudy";
 
 export const dynamicParams = false;
 export function generateStaticParams() {

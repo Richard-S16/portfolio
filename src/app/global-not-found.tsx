@@ -1,5 +1,5 @@
-import { Document } from "@/components/Document";
-import { NotFoundContent } from "@/components/NotFoundContent";
+import { Document } from "@/components/Document/Document";
+import { NotFoundContent } from "@/components/NotFoundContent/NotFoundContent";
 
 export const metadata = {
   title: "Page not found — Richard Schmidt",

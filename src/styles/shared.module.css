@@ -1,0 +1,130 @@
+.wrap {
+  width: min(1240px, calc(100% - 112px));
+  margin-inline: auto;
+}
+.skipLink {
+  position: fixed;
+  left: 24px;
+  top: -100px;
+  z-index: 100;
+  background: var(--foreground);
+  color: var(--background);
+  padding: 12px 20px;
+  border-radius: 8px;
+}
+.skipLink:focus {
+  top: 16px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.brandMark {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.08em;
+}
+.brandMark span {
+  color: var(--accent);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  border-radius: 8px;
+  min-height: 48px;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 650;
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+.button:active {
+  transform: scale(0.98);
+}
+.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 650;
+  min-height: 44px;
+}
+
+.section {
+  padding-block: 96px;
+  scroll-margin-top: 20px;
+}
+
+.techList {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.dateRange {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: 8px;
+}
+
+.preserveLines {
+  white-space: pre-line;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .textLink:hover { color: var(--accent); }
+  .button.primary:hover {
+    background: var(--accent-hover);
+  }
+  .textLink:hover svg { transform: translate(3px, -2px); }
+}
+
+@media (max-width: 1100px) {
+  .wrap {
+    width: calc(100% - 72px);
+  }
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    width: calc(100% - 40px);
+  }
+  .wordmark {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .brandMark {
+    font-size: 31px;
+  }
+  .button {
+    font-size: 12px;
+    padding-inline: 16px;
+    gap: 20px;
+  }
+  .section {
+    padding-block: 64px;
+  }
+}
+
+@media (max-width: 360px) {
+  .wordmark > span:last-child {
+    max-width: 70px;
+    white-space: normal;
+    line-height: 1.2;
+  }
+}

@@ -1,3 +1,6 @@
+import styles from "./Section.module.css";
+import shared from "@/styles/shared.module.css";
+
 export function Section({
   id,
   title,
@@ -12,10 +15,10 @@ export function Section({
   return (
     <section
       id={id}
-      className={`section wrap ${className}`}
+      className={`${shared.section} ${shared.wrap} ${className}`}
       aria-labelledby={`${id}-title`}
     >
-      <h2 className="section-heading" id={`${id}-title`}>{title}</h2>
+      <h2 className={styles.sectionHeading} id={`${id}-title`}>{title}</h2>
       {children}
     </section>
   );

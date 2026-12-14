@@ -1,3 +1,12 @@
+import styles from "./Arrow.module.css";
+
+const rotation = {
+  right: "",
+  left: styles.arrowLeft,
+  up: styles.arrowUp,
+  down: styles.arrowDown,
+};
+
 export function Arrow({
   diagonal = false,
   direction = "right",
@@ -16,7 +25,7 @@ export function Arrow({
       strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`arrow arrow-${direction}`}
+      className={`${styles.arrow} ${rotation[direction]}`}
     >
       {diagonal ? (
         <path d="M6 18 18 6M6 6h12v12" />

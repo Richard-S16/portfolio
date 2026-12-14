@@ -166,7 +166,7 @@ The interface stays flat and readable; interaction adds only a small directional
 - Real owner-authorized, uncensored project screenshots; never simulated product imagery.
 - Native navigation semantics, visible focus and reduced-motion support.
 
-This is a scan-mode record of `src/app/globals.css` and the built components, informed by `PRODUCT.md` and `docs/surface-brief.md`. Frontmatter values are normative; the sidecar contains extensions and representative standalone component snippets. Extracted spacing and radius names are documentation labels, not newly introduced CSS variables. The source stylesheet remains authoritative when the implementation changes.
+This is a scan-mode record of the base styles in `src/app/globals.css` and the colocated CSS Modules, informed by `PRODUCT.md` and `docs/surface-brief.md`. Frontmatter values are normative; the sidecar contains extensions and representative standalone component snippets. Extracted spacing and radius names are documentation labels, not newly introduced CSS variables. The source stylesheets remain authoritative when the implementation changes.
 
 ## Colors
 

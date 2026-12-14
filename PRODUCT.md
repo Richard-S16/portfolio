@@ -20,7 +20,7 @@ Five-plus years at Lenovo R&D, with performance, legacy modernization, frontend 
 
 ## Capabilities and Constraints
 
-- Preserve Next.js 16, React 19, strict TypeScript, App Router, React Compiler and Tailwind v4. Server Components by default.
+- Preserve Next.js 16, React 19, strict TypeScript, App Router and React Compiler. Use Server Components by default and CSS Modules for component styling; reserve global CSS for document-wide styles.
 - English at `/`; full Brazilian Portuguese translation under `/pt-br`. No automatic locale detection. Same English resume in both languages.
 - Four featured public projects, statically generated case studies, Benchmark-Bundlers explicitly in progress, and all five Lenovo projects in Experience.
 - Light/dark themes follow system preference with persisted explicit selection and no initial flash.

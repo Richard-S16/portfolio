@@ -1,0 +1,13 @@
+.arrow {
+  flex-shrink: 0;
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.arrowLeft {
+  transform: rotate(180deg);
+}
+.arrowUp {
+  transform: rotate(-90deg);
+}
+.arrowDown {
+  transform: rotate(90deg);
+}

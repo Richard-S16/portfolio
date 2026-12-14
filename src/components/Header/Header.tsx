@@ -2,8 +2,10 @@ import Link from "next/link";
 import type { Locale } from "@/lib/site";
 import { localePath } from "@/lib/site";
 import { getDictionary } from "@/lib/dictionary";
-import { ThemeToggle } from "./ThemeToggle";
-import { Arrow } from "./Arrow";
+import { ThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
+import { Arrow } from "@/components/Arrow/Arrow";
+import styles from "./Header.module.css";
+import shared from "@/styles/shared.module.css";
 
 export function Header({
   locale,
@@ -23,15 +25,15 @@ export function Header({
   ];
 
   return (
-    <header className="site-header wrap" id="top">
-      <Link href={home} className="wordmark">
-        <span className="brand-mark">
+    <header className={`${styles.siteHeader} ${shared.wrap}`} id="top">
+      <Link href={home} className={shared.wordmark}>
+        <span className={shared.brandMark}>
           r<span>.</span>
         </span>
         <span>Richard Schmidt</span>
       </Link>
       <nav
-        className="desktop-nav"
+        className={styles.desktopNav}
         aria-label={locale === "en" ? "Main navigation" : "Navegação principal"}
       >
         {links.map(([id, label]) => (
@@ -40,25 +42,25 @@ export function Header({
           </a>
         ))}
       </nav>
-      <div className="header-tools">
+      <div className={styles.headerTools}>
         <Link
           href={localePath(other, path)}
           hrefLang={other === "en" ? "en" : "pt-BR"}
-          className="language-switch"
+          className={styles.languageSwitch}
           title={nav.language}
         >
-          <span className={locale === "en" ? "current" : ""}>EN</span>
-          <span className="language-divider">/</span>
-          <span className={locale === "pt-br" ? "current" : ""}>PT</span>
-          <span className="sr-only"> — {nav.language}</span>
+          <span className={locale === "en" ? styles.current : undefined}>EN</span>
+          <span className={styles.languageDivider}>/</span>
+          <span className={locale === "pt-br" ? styles.current : undefined}>PT</span>
+          <span className={styles.visuallyHidden}> — {nav.language}</span>
         </Link>
         <ThemeToggle label={nav.theme} />
-        <a className="header-resume" href="/resume.pdf">
+        <a className={styles.headerResume} href="/resume.pdf">
           {nav.resume}
           <Arrow diagonal />
         </a>
       </div>
-      <details className="mobile-nav">
+      <details className={styles.mobileNav}>
         <summary>
           {nav.menu}
           <span aria-hidden="true"> +</span>
