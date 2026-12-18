@@ -273,5 +273,37 @@ export const ptBr: Dictionary = {
       status:
         "Experimento com upload de modelos, controle de confiança, navegação orbital e sobreposição de detecções. Detecta objetos em capturas 2D, não a semântica das malhas 3D. Exige download inicial de modelos e suporte do navegador; não há benchmark de acurácia ou latência declarado.",
     },
+    "xbox-menu": {
+      imageAlt: "Xbox Menu no Windows, com uma esfera verde luminosa e a opção Memory selecionada no painel.",
+      category: "Web e desktop",
+      description:
+        "Uma recriação do painel do Xbox original para navegador e Windows, com navegação por teclado e controle.",
+      problem:
+        "Recriar o painel exigiu preservar a sensação de navegar com um controle e fazer com que as mesmas telas também funcionassem com teclado e mouse.",
+      approach:
+        "O navegador e o aplicativo para Windows compartilham o painel em TypeScript. O Three.js renderiza o fundo animado atrás dos controles em HTML. O navegador cuida do próprio armazenamento e da seleção de arquivos; no Windows, Tauri e Rust cuidam do armazenamento local, da entrada do controle e do acesso aos arquivos de áudio selecionados.",
+      flow: [
+        "Teclado, mouse ou controle",
+        "Entrada do painel",
+        "Estado da tela e do foco",
+        "Controles HTML e fundo 3D",
+      ],
+      decisions: [
+        {
+          title: "Restaurar o foco ao voltar",
+          text: "Ao voltar para a tela anterior, o foco retorna à opção que abriu a tela, permitindo retomar a navegação de onde ela parou.",
+        },
+        {
+          title: "Separar os controles da cena 3D",
+          text: "O canvas é decorativo. Quando a renderização 3D não está disponível, o painel mantém os controles em HTML e usa CSS e imagens estáticas.",
+        },
+        {
+          title: "Manter os arquivos no dispositivo",
+          text: "O navegador guarda preferências e alterações nos jogos salvos de exemplo e toca as músicas selecionadas durante a sessão. O aplicativo para Windows guarda referências às faixas sem copiar os arquivos de áudio.",
+        },
+      ],
+      status:
+        "A demonstração online inclui jogos salvos de exemplo, reprodução de músicas locais e configurações do painel. O repositório traz instruções para compilar o aplicativo para Windows. O Xbox Live permanece offline.",
+    },
   },
 };
