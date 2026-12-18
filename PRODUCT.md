@@ -22,7 +22,7 @@ Five-plus years at Lenovo R&D, with performance, legacy modernization, frontend 
 
 - Preserve Next.js 16, React 19, strict TypeScript, App Router and React Compiler. Use Server Components by default and CSS Modules for component styling; reserve global CSS for document-wide styles.
 - English at `/`; full Brazilian Portuguese translation under `/pt-br`. No automatic locale detection. Same English resume in both languages.
-- Four featured public projects, statically generated case studies, Benchmark-Bundlers explicitly in progress, and all five Lenovo projects in Experience.
+- Featured public projects with statically generated case studies, Benchmark-Bundlers explicitly in progress, and all five Lenovo projects in Experience.
 - Light/dark themes follow system preference with persisted explicit selection and no initial flash.
 - Resume downloads through a temporary redirect to the owner's public Google Docs PDF export. No form service, analytics or tracking.
 - Nine real owner-supplied screenshots are approved, including explicit public-use clearance for all five Lenovo thumbnails. The owner requested uncensored screenshot content; resize and encode without masking. Do not expose additional internal architecture or source code. Replacement imagery requires renewed clearance and privacy review.

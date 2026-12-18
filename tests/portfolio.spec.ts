@@ -18,10 +18,10 @@ for (const locale of ["en", "pt-br"] as const) {
       locale === "en" ? "en" : "pt-BR",
     );
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Richard Schmidt");
-    await expect(page.locator("#work article:has(img)")).toHaveCount(4);
-    await expect(page.locator("#experience article")).toHaveCount(5);
+    await expect(page.locator("#work article:has(img)")).toHaveCount(projects.length);
+    await expect(page.locator("#experience article")).toHaveCount(lenovoProjects.length);
     const images = page.locator("#work article img, #experience article img");
-    await expect(images).toHaveCount(9);
+    await expect(images).toHaveCount(projects.length + lenovoProjects.length);
     const dictionary = locale === "en" ? en : ptBr;
     const privateProject = page.locator("#work article").filter({
       has: page.getByRole("heading", { name: "MCP - SharePoint", exact: true }),
@@ -37,6 +37,7 @@ for (const locale of ["en", "pt-br"] as const) {
     for (const [slug, name, liveUrl] of [
       ["archlens", "ArchLens", "https://arch-lens-ai.vercel.app/"],
       ["core-web-vitals-playground", "Core Web Vitals Playground", "https://core-web-vitals-playground.vercel.app/"],
+      ["xbox-menu", "Xbox Menu", "https://xbox-menu.vercel.app/"],
     ]) {
       const card = page.locator("#work article").filter({
         has: page.getByRole("link", { name, exact: true }),

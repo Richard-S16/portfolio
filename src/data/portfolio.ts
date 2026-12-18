@@ -57,6 +57,21 @@ export const projects = [
       "src/scene.js",
     ],
   },
+  {
+    slug: "xbox-menu",
+    name: "Xbox Menu",
+    repo: "xbox-menu",
+    liveUrl: "https://xbox-menu.vercel.app/",
+    field: "visualization",
+    image: { src: "/projects/xbox-menu.webp", width: 1152, height: 682 },
+    stack: ["TypeScript", "Three.js", "Tauri", "Rust"],
+    sourcePaths: [
+      "src/navigation.ts",
+      "src/dashboard-graphics.ts",
+      "src/web.ts",
+      "src-tauri/src/main.rs",
+    ],
+  },
 ] as const;
 
 export type Project = (typeof projects)[number];

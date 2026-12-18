@@ -368,5 +368,37 @@ export const en: Dictionary = {
       status:
         "Browser experiment with model upload, confidence controls, orbit navigation, and detection overlays. It detects objects in rendered 2D snapshots, not 3D mesh semantics. Initial model downloads and browser support are required; no accuracy or latency benchmark is claimed.",
     },
+    "xbox-menu": {
+      imageAlt: "Xbox Menu on Windows, with a glowing green orb and Memory selected on the dashboard.",
+      category: "Web & desktop",
+      description:
+        "A recreation of the original Xbox dashboard for the browser and Windows, with keyboard and controller navigation.",
+      problem:
+        "Recreating the dashboard meant preserving how it feels to navigate with a controller while making the same screens work with a keyboard and mouse.",
+      approach:
+        "The browser and Windows app share the TypeScript dashboard. Three.js renders the animated backdrop behind HTML controls. The browser handles its own storage and file selection; the Windows app uses Tauri and Rust for local storage, controller input, and access to selected audio files.",
+      flow: [
+        "Keyboard, mouse, or controller",
+        "Dashboard input",
+        "Screen & focus state",
+        "HTML controls & 3D backdrop",
+      ],
+      decisions: [
+        {
+          title: "Restore focus on return",
+          text: "Back returns to the previous screen and restores the control that opened it, so you can pick up where you left off.",
+        },
+        {
+          title: "Keep controls separate from the 3D scene",
+          text: "The canvas is decorative. The dashboard keeps its HTML controls and falls back to CSS and still artwork when 3D rendering is unavailable.",
+        },
+        {
+          title: "Keep files local",
+          text: "The browser saves preferences and sample-save changes locally and plays selected music for the current session. The Windows app persists track references without copying the audio files.",
+        },
+      ],
+      status:
+        "The live demo includes sample saves, local music playback, and dashboard settings. The repository includes instructions for building the Windows app. Xbox Live stays offline.",
+    },
   },
 };
