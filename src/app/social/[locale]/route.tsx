@@ -60,7 +60,7 @@ export async function GET(
         }}
       >
         <span>{hero.location}</span>
-        <span>React / Next.js / TypeScript</span>
+        <span>TypeScript / React / Next.js / Node.js</span>
       </div>
     </div>,
     { width: 1200, height: 630 },

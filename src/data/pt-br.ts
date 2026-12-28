@@ -2,9 +2,9 @@ import type { Dictionary } from "./en";
 
 export const ptBr: Dictionary = {
   meta: {
-    title: "Engenheiro de Software · Frontend e Performance",
+    title: "Engenheiro de Software",
     description:
-      "Richard Schmidt, engenheiro de software frontend com mais de 5 anos na Lenovo P&D. Projetos de performance web, arquitetura e aplicações interativas.",
+      "Richard Schmidt é engenheiro de software com mais de 5 anos na Lenovo P&D, com foco em TypeScript, arquitetura no cliente, performance web e integração de APIs.",
   },
   nav: {
     work: "Projetos",
@@ -19,23 +19,23 @@ export const ptBr: Dictionary = {
   },
   hero: {
     intro:
-      "Desenvolvo e modernizo aplicações web na Lenovo P&D, com foco em performance e arquitetura frontend.",
+      "Desenvolvo e modernizo aplicações web na Lenovo P&D. Trabalho principalmente com TypeScript, da arquitetura no navegador à renderização no servidor e à integração de APIs, com atenção à performance.",
     location: "Indaiatuba, Brasil",
-    availability: "Disponível para relocação",
-    work: "Explore meus projetos",
-    contact: "Vamos conversar",
-    role: "Engenheiro de software frontend",
+    availability: "Disponível para mudança",
+    work: "Ver projetos",
+    contact: "Contato",
+    role: "Engenheiro de Software",
   },
   work: {
     title: "Projetos selecionados",
-    caseStudy: "Conheça o projeto",
+    caseStudy: "Ler estudo de caso",
     repository: "Ver código no GitHub",
     progress: "Em desenvolvimento",
     benchmark:
       "Benchmark Bundlers é uma estrutura de benchmarks para ferramentas frontend no Windows. Trilhas separadas de SPA e Next.js preservam o contexto das comparações. Os resultados publicados são parciais; não há uma ferramenta vencedora declarada.",
     privateProject: "Projeto privado",
     sharePoint:
-      "Desenvolvi de ponta a ponta uma integração que permite consultar normas internas do SharePoint pelo ChatGPT, em linguagem natural.",
+      "Desenvolvi um servidor MCP privado com Microsoft Graph para consultar normas internas do SharePoint pelo ChatGPT e acessar os documentos originais por meio de links nas respostas.",
   },
   experience: {
     title: "Engenharia na Lenovo P&D",
@@ -46,9 +46,9 @@ export const ptBr: Dictionary = {
       "Estagiário de Engenharia de Software",
     ],
     roles: [
-      "Performance frontend com otimização de bundles e SSR. Aplicações Next.js, integração via BFF e suporte offline com PWA. Apoio à liderança técnica entre LATAM, EMEA e APAC.",
-      "Atuação nas ferramentas de diagnóstico do Resolute e na manutenção de frontend legado, além do acesso a modelos de dispositivos e documentação técnica no Smart Remote Assistance.",
-      "Atuação em fluxos de diagnóstico pelo navegador no Smart Remote Assistance, utilizando TypeScript, Angular e Babylon.js.",
+      "Desenvolvi funcionalidades em Next.js para Service Central, QR Code Scan e SkillMatrix. Integrei APIs REST via BFF, adicionei suporte offline e melhorei a responsividade com otimização de bundles e renderização no servidor. Na ausência da liderança, coordenei sprints e decisões técnicas entre LATAM, EMEA e APAC.",
+      "Desenvolvi funcionalidades de diagnóstico e mantive código web legado no Resolute. No Smart Remote Assistance, implementei o acesso pelo navegador a modelos de dispositivos, informações de BIOS e documentação técnica.",
+      "Desenvolvi funcionalidades de diagnóstico pelo navegador no Smart Remote Assistance com TypeScript, Angular e Babylon.js.",
     ],
     projects: "Projetos na Lenovo",
     confidentiality:
@@ -74,27 +74,27 @@ export const ptBr: Dictionary = {
     },
   },
   expertise: {
-    title: "Frontend, performance e arquitetura",
+    title: "Áreas de atuação",
     items: [
       {
-        title: "Engenharia frontend",
-        text: "Interfaces sustentáveis e estados complexos mais compreensíveis, de aplicações React à modernização de sistemas legados.",
-        tools: "React · Next.js · TypeScript · Angular · Tailwind CSS",
+        title: "Arquitetura no cliente",
+        text: "Desenvolvo e modernizo aplicações em TypeScript, com atenção a como as interfaces consultam, armazenam em cache e atualizam dados.",
+        tools: "TypeScript · React · Next.js · Angular · Tailwind CSS",
         proof: "Veja o estado de servidor na prática",
         slug: "tanstack-query-control-room",
       },
       {
-        title: "Performance e arquitetura",
-        text: "Investigar carregamento e responsividade, tirar processamento da thread principal e escolher estratégias de renderização e integração com critério.",
-        tools: "Core Web Vitals · SSR · Otimização de bundles · PWA · BFF",
+        title: "Performance web",
+        text: "Investigo lentidão no carregamento e nas interações, escolho o que renderizar no servidor e movo tarefas pesadas para fora da thread principal.",
+        tools: "Core Web Vitals · SSR · Otimização de bundles · Web Workers · PWA",
         proof: "Explore a ferramenta de performance",
         slug: "core-web-vitals-playground",
       },
       {
-        title: "Backend e visualização",
-        text: "Conectar APIs às interfaces e trazer grafos, cenas 3D e integrações de IA para o navegador.",
+        title: "APIs e integrações",
+        text: "Conecto aplicações web a APIs e dados, de camadas BFF a ferramentas para visualizar repositórios e consultar documentos.",
         tools:
-          "Node.js · NestJS · APIs REST · Three.js · Babylon.js · React Flow · AI SDK",
+          "Node.js · NestJS · REST · BFF · PostgreSQL · MongoDB · SQLite · MCP · AI SDK",
         proof: "Explore a visualização de arquitetura",
         slug: "archlens",
       },
@@ -102,7 +102,7 @@ export const ptBr: Dictionary = {
   },
   about: {
     title: "Sobre Richard",
-    text: "Sou engenheiro de software brasileiro, de Indaiatuba, São Paulo. Meu trabalho conecta arquitetura frontend à experiência de quem usa o produto. Colaboro com equipes distribuídas, modernizo aplicações existentes e uso projetos pessoais para explorar ideias de engenharia em profundidade.",
+    text: "Moro em Indaiatuba, São Paulo, e desenvolvo aplicações web para mercados globais na Lenovo P&D há mais de 5 anos. Colaboro com equipes na América do Norte, América Latina, Europa, Oriente Médio, África e Ásia-Pacífico. Nos meus projetos pessoais, crio ferramentas para investigar a performance de sites e entender a arquitetura de software.",
     education: "Formação",
     degree: "Tecnólogo em Sistemas para Internet",
     school: "Centro Universitário FAM · São Paulo, Brasil",
@@ -115,10 +115,10 @@ export const ptBr: Dictionary = {
     title: "Vamos conversar sobre\na sua equipe de engenharia",
     text: "Aberto a oportunidades de engenharia no exterior. Se meu trabalho fizer sentido para a sua equipe, vamos conversar.",
     email: "Envie um e-mail",
-    location: "Indaiatuba, São Paulo, Brasil · Disponível para relocação",
+    location: "Indaiatuba, São Paulo, Brasil · Disponível para mudança",
   },
   footer: {
-    note: "Engenharia frontend · Do Brasil para o mundo",
+    note: "Engenharia de software · Indaiatuba, Brasil",
     top: "Voltar ao topo",
   },
   notFound: {
@@ -145,7 +145,7 @@ export const ptBr: Dictionary = {
       imageAlt: "Página inicial do Core Web Vitals Playground com campo para análise de sites, métricas de laboratório, dados de campo e dicas práticas.",
       category: "Performance web",
       description:
-        "Entenda não só como um site se comporta, mas por onde começar a investigar.",
+        "Compare relatórios de performance de sites e use o Fix Impact Estimator para priorizar o que investigar.",
       problem:
         "Relatórios de performance têm muitas métricas, mas transformá-las em uma investigação útil exige contexto. O projeto reúne resultados do PageSpeed Insights, comparações e sugestões de diagnóstico em uma interface.",
       approach:
@@ -178,7 +178,7 @@ export const ptBr: Dictionary = {
       imageAlt: "Página inicial do ArchLens com campo de repositório e visão geral do fluxo de análise de arquitetura.",
       category: "Arquitetura e IA",
       description:
-        "A estrutura de um repositório visível, das relações entre imports às análises de arquitetura.",
+        "Explore as dependências de um repositório em um grafo interativo, com análise opcional por IA.",
       problem:
         "Entender um repositório desconhecido exige seguir imports, identificar módulos centrais e separar evidências de interpretação. O ArchLens reúne esses sinais em um grafo interativo e uma visão de análise.",
       approach:

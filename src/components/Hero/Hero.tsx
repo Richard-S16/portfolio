@@ -9,27 +9,32 @@ export function Hero({ locale }: { locale: Locale }) {
   return (
     <section className={`${styles.hero} ${shared.wrap}`} aria-labelledby="hero-title">
       <div className={styles.heroMain}>
-        <h1 id="hero-title">{site.name}</h1>
-        <p className={styles.heroRole}>{d.hero.role}</p>
-        <p className={styles.heroIntro}>{d.hero.intro}</p>
-        <div className={styles.heroActions}>
-          <a className={`${shared.button} ${shared.primary}`} href="#work">
-            {d.hero.work}
-            <Arrow />
-          </a>
-          <a className={shared.textLink} href="#contact">
-            {d.hero.contact}
-            <Arrow diagonal />
-          </a>
+        <div>
+          <h1 id="hero-title">{site.name}</h1>
+          <p className={styles.heroRole}>{d.hero.role}</p>
+        </div>
+        <div>
+          <p className={styles.heroIntro}>{d.hero.intro}</p>
+          <div className={styles.heroActions}>
+            <a className={`${shared.button} ${shared.primary}`} href="#work">
+              {d.hero.work}
+              <Arrow direction="down" />
+            </a>
+            <a className={shared.textLink} href="#contact">
+              {d.hero.contact}
+            </a>
+          </div>
         </div>
       </div>
       <div className={styles.heroBottom}>
-        <span>{d.hero.location}</span>
-        <span className={styles.availability}>
-          <span aria-hidden="true" />
-          {d.hero.availability}
-        </span>
-        <a href="/resume.pdf">
+        <div className={styles.location}>
+          <span>{d.hero.location}</span>
+          <span className={styles.availability}>
+            <span aria-hidden="true" />
+            {d.hero.availability}
+          </span>
+        </div>
+        <a className={shared.textLink} href="/resume.pdf">
           {d.nav.resume}
           <Arrow direction="down" />
         </a>

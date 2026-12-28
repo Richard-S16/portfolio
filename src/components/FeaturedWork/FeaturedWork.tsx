@@ -18,16 +18,16 @@ export function FeaturedWork({ locale }: { locale: Locale }) {
       </div>
       <article className={styles.workSummary}>
         <div>
+          <h3>SharePoint MCP Integration</h3>
           <span className={styles.statusLabel}>{work.privateProject}</span>
-          <h3>MCP - SharePoint</h3>
         </div>
         <p>{work.sharePoint}</p>
-        <span className={shared.techList}>TypeScript · MCP</span>
+        <span className={shared.techList}>MCP · Microsoft Graph</span>
       </article>
       <article className={styles.workSummary}>
         <div>
-          <span className={styles.statusLabel}>{work.progress}</span>
           <h3>Benchmark Bundlers</h3>
+          <span className={styles.statusLabel}>{work.progress}</span>
         </div>
         <p>{work.benchmark}</p>
         <a

@@ -12,11 +12,11 @@ Engineering managers scanning in under a minute, senior engineers inspecting tec
 
 ## Product Purpose
 
-Earn interviews by making Richard's frontend engineering experience and verifiable public work easy to assess.
+Earn interviews by making Richard's software engineering experience and verifiable public work easy to assess.
 
 ## Positioning
 
-Five-plus years at Lenovo R&D, with performance, legacy modernization, frontend architecture and distributed-team experience. Public projects provide technical evidence; internal work is described only at its public-purpose level.
+Software engineer with five-plus years at Lenovo R&D and particular depth in TypeScript and client-side architecture. Work also spans web performance, server-side rendering, API integration, and legacy modernization with distributed teams. Public projects provide technical evidence; internal work is described only at its public-purpose level.
 
 ## Capabilities and Constraints
 
