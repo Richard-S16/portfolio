@@ -10,7 +10,7 @@ OWN-WORLD: White, black and purposeful red, following the owner's personal brand
 
 STORY: Read the specialty, inspect selected work, connect it to five years of professional practice, then get in touch or download the resume.
 
-FIRST VIEWPORT: A slim wordmark/nav bar. Richard Schmidt leads as the headline, followed by his frontend role, a short Lenovo introduction and the primary work action. Both languages use a single-column introduction and reserve the screenshots for Selected Work.
+FIRST VIEWPORT: A slim wordmark/nav bar. Richard Schmidt and his software engineer title lead, with a short Lenovo introduction and the primary work action alongside on wide screens and beneath on smaller screens. Both languages reserve the screenshots for Selected Work.
 
 FORM: Engineering index, grounded candidate 4; seed cfd58e68. Grounded alternatives were design-studio folio, technical publication, product gallery, engineering index, conference program, architectural practice archive and software field guide. The brief pins restrained editorial direction and delegates selection. All catalog challengers decline on hiring-context identification and clarity: VU desk, cathode stack, cephalopod skin, dive wall, wall calendar and sampler. Retained disciplines: VU scanability, cathode state clarity, skin's adaptive layout, dive wall's sequential depth, calendar's visual/prose balance, sampler's career progression. No motifs or decorative simulations are borrowed.
 

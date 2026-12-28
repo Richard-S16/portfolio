@@ -18,7 +18,7 @@ export function HomePage({ locale }: { locale: Locale }) {
     "@type": "Person",
     name: site.name,
     url: site.url,
-    jobTitle: "Software Engineer",
+    jobTitle: d.hero.role,
     sameAs: [site.github, site.linkedin],
     knowsLanguage: ["en", "pt-BR"],
     worksFor: { "@type": "Organization", name: "Lenovo" },

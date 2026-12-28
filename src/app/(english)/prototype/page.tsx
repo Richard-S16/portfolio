@@ -49,7 +49,7 @@ function Editorial() {
         <div className={s.nameplate}>
           <h1 id="preview-title">Richard<br />Schmidt<span>.</span></h1>
           <div>
-            <p className={s.role}>Frontend software engineer</p>
+            <p className={s.role}>{d.hero.role}</p>
             <p>Performance, application architecture and legacy modernization. 5+ years at Lenovo R&amp;D.</p>
             <a className={s.action} href="#work">Explore selected work <Arrow direction="down" /></a>
           </div>

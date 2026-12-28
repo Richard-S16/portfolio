@@ -12,7 +12,11 @@
   background: var(--accent);
 }
 .heroMain {
-  padding-block: 80px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 44px;
+  padding-block: 80px 64px;
 }
 .hero h1 {
   font-size: clamp(44px, 5.4vw, 78px);
@@ -28,8 +32,7 @@
   line-height: 1.3;
 }
 .heroIntro {
-  max-width: 43ch;
-  margin-top: 20px;
+  max-width: 49ch;
   color: var(--muted);
   font-size: 16px;
   line-height: 1.85;
@@ -38,48 +41,48 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 32px;
-  margin-top: 32px;
+  gap: 12px 24px;
+  margin-top: 24px;
 }
 
 .heroBottom svg {
   width: 16px;
   height: 16px;
 }
-.heroBottom a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
 .heroBottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px 16px;
+  gap: 4px 24px;
   border-top: 1px solid var(--line);
-  padding-block: 20px;
+  padding-block: 8px;
   color: var(--muted);
   font-size: 12px;
 }
-.heroBottom a {
-  color: var(--foreground);
+.location {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
 }
 
 @media (min-width: 1550px) {
   .heroMain {
-    padding-block: 96px;
+    padding-block-start: 96px;
   }
 }
 
 @media (max-width: 1100px) {
   .heroMain {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
     padding-block: 64px;
   }
 }
 
 @media (max-width: 720px) {
   .heroMain {
+    gap: 16px;
     padding-block: 40px 32px;
   }
   .hero h1 {
@@ -88,12 +91,9 @@
   }
   .heroIntro {
     font-size: 14px;
-    margin-top: 16px;
-    line-height: 1.9;
   }
-  .heroActions {
-    gap: 24px;
-    margin-top: 24px;
+  .heroBottom {
+    padding-block: 12px;
   }
 }
 

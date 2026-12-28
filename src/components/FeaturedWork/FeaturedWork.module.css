@@ -7,7 +7,7 @@
 
 .workSummary {
   display: grid;
-  grid-template-columns: 230px 1fr auto;
+  grid-template-columns: minmax(0, 230px) minmax(0, 1fr) auto;
   gap: 32px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -25,7 +25,7 @@
 }
 .workSummary h3 {
   font-size: 17px;
-  margin-top: 4px;
+  margin-bottom: 4px;
 }
 .workSummary p {
   font-size: 14px;
@@ -46,12 +46,10 @@
     row-gap: 40px;
   }
   .workSummary {
-    grid-template-columns: 1fr auto;
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    justify-items: start;
+    padding-block: 24px;
     margin-top: 32px;
-  }
-  .workSummary > p {
-    grid-column: 1 / -1;
-    grid-row: 2;
   }
 }

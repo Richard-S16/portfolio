@@ -24,14 +24,16 @@ for (const locale of ["en", "pt-br"] as const) {
     await expect(images).toHaveCount(projects.length + lenovoProjects.length);
     const dictionary = locale === "en" ? en : ptBr;
     const privateProject = page.locator("#work article").filter({
-      has: page.getByRole("heading", { name: "MCP - SharePoint", exact: true }),
+      has: page.getByRole("heading", { name: "SharePoint MCP Integration", exact: true }),
     });
     await expect(privateProject.getByText(dictionary.work.privateProject)).toBeVisible();
     await expect(privateProject.getByText(dictionary.work.sharePoint)).toBeVisible();
-    await expect(privateProject.getByText("TypeScript · MCP")).toBeVisible();
+    await expect(privateProject.getByText("MCP · Microsoft Graph")).toBeVisible();
     await expect(privateProject.locator("a, img")).toHaveCount(0);
     const hero = page.locator('[aria-labelledby="hero-title"]');
-    await expect(hero.getByText(dictionary.hero.role, { exact: true })).toBeVisible();
+    const role = locale === "en" ? "Software Engineer" : "Engenheiro de Software";
+    await expect(hero.getByText(role, { exact: true })).toBeVisible();
+    await expect(page).toHaveTitle(`${role} — Richard Schmidt`);
     await expect(hero.locator(`a[href="${prefix}/work/archlens"]`)).toHaveCount(0);
     await expect(page.locator("main h2 > p")).toHaveCount(0);
     for (const [slug, name, liveUrl] of [

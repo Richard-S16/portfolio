@@ -97,9 +97,9 @@ export interface Dictionary {
 
 export const en: Dictionary = {
   meta: {
-    title: "Software Engineer · Frontend & Performance",
+    title: "Software Engineer",
     description:
-      "Richard Schmidt, frontend software engineer with 5+ years at Lenovo R&D. Explore work in web performance, architecture and interactive applications.",
+      "Richard Schmidt is a software engineer with 5+ years at Lenovo R&D, focused on TypeScript, client-side architecture, web performance, and API integration.",
   },
   nav: {
     work: "Work",
@@ -114,12 +114,12 @@ export const en: Dictionary = {
   },
   hero: {
     intro:
-      "I build and modernize web applications at Lenovo R&D, with a focus on performance and frontend architecture.",
+      "I build and modernize web applications at Lenovo R&D. Most of my work is in TypeScript, from client-side architecture and web performance to server-side rendering and API integration.",
     location: "Indaiatuba, Brazil",
     availability: "Open to relocation",
     work: "Explore my work",
     contact: "Let’s talk",
-    role: "Frontend software engineer",
+    role: "Software Engineer",
   },
   work: {
     title: "Selected work",
@@ -130,7 +130,7 @@ export const en: Dictionary = {
       "Benchmark Bundlers is a Windows benchmark harness for frontend tooling. Separate SPA and Next.js tracks keep comparisons honest. Published results are partial; no overall winner is claimed.",
     privateProject: "Private project",
     sharePoint:
-      "I built an end-to-end integration that lets users look up internal SharePoint policies in ChatGPT using natural language.",
+      "Built a private MCP server using Microsoft Graph so people could ask ChatGPT about internal SharePoint policies and follow direct links to the source documents.",
   },
   experience: {
     title: "Engineering at Lenovo R&D",
@@ -141,9 +141,9 @@ export const en: Dictionary = {
       "Software Engineer Intern",
     ],
     roles: [
-      "Frontend performance through bundle optimization and SSR. Next.js applications, BFF integration, and offline PWA support. Technical backup for the Team Lead across LATAM, EMEA, and APAC.",
-      "Worked on Resolute’s diagnostic tools and legacy frontend maintenance, and Smart Remote Assistance’s browser-based access to device models and technical documentation.",
-      "Worked on browser-based diagnostic workflows in Smart Remote Assistance using TypeScript, Angular, and Babylon.js.",
+      "Built Next.js features for Service Central, QR Code Scan, and SkillMatrix. Integrated REST APIs through a backend-for-frontend, added offline support, and improved responsiveness through bundle optimization and server-side rendering. Stepped in for the team lead to coordinate sprints and technical decisions across LATAM, EMEA, and APAC.",
+      "Built diagnostic features and maintained legacy web code for Resolute. Gave technicians browser-based access to device models, BIOS information, and documentation in Smart Remote Assistance.",
+      "Built browser-based diagnostic features for Smart Remote Assistance with TypeScript, Angular, and Babylon.js.",
     ],
     projects: "Lenovo projects",
     confidentiality:
@@ -169,27 +169,27 @@ export const en: Dictionary = {
     },
   },
   expertise: {
-    title: "Frontend, performance & architecture",
+    title: "Technical focus",
     items: [
       {
-        title: "Frontend engineering",
-        text: "Build maintainable interfaces and make complex state understandable, from React applications to legacy modernization.",
-        tools: "React · Next.js · TypeScript · Angular · Tailwind CSS",
+        title: "Client-side architecture",
+        text: "Build and modernize TypeScript applications, with particular attention to how interfaces fetch, cache, and update data.",
+        tools: "TypeScript · React · Next.js · Angular · Tailwind CSS",
         proof: "See server state in practice",
         slug: "tanstack-query-control-room",
       },
       {
-        title: "Performance & architecture",
-        text: "Investigate loading and responsiveness, move work off the main thread, and make deliberate rendering and integration decisions.",
-        tools: "Core Web Vitals · SSR · Bundle optimization · PWA · BFF",
+        title: "Web performance",
+        text: "Investigate slow loads and interactions, choose what to render on the server, and move expensive browser work off the main thread.",
+        tools: "Core Web Vitals · SSR · Bundle optimization · Web Workers · PWA",
         proof: "Explore the performance tool",
         slug: "core-web-vitals-playground",
       },
       {
-        title: "Backend & visualization",
-        text: "Connect APIs to interfaces and bring graphs, 3D scenes, and AI integrations into the browser.",
+        title: "APIs & integrations",
+        text: "Connect web applications to APIs and data, from backend-for-frontend layers to tools for visualizing repositories and querying documents.",
         tools:
-          "Node.js · NestJS · REST APIs · Three.js · Babylon.js · React Flow · AI SDK",
+          "Node.js · NestJS · REST · BFF · PostgreSQL · MongoDB · SQLite · MCP · AI SDK",
         proof: "Explore architecture visualization",
         slug: "archlens",
       },
@@ -197,9 +197,9 @@ export const en: Dictionary = {
   },
   about: {
     title: "About Richard",
-    text: "I’m a Brazilian software engineer based in Indaiatuba, São Paulo. My work sits between frontend architecture and the experience people actually use. I collaborate with distributed teams, modernize existing applications, and use personal projects to explore engineering ideas in depth.",
+    text: "I’m based in Indaiatuba, São Paulo, and have spent 5+ years building web applications for global markets at Lenovo R&D. I work with teams across North America, Latin America, Europe, the Middle East and Africa, and Asia-Pacific. In my own projects, I build tools that make web performance and software architecture easier to inspect.",
     education: "Education",
-    degree: "Technology Degree in Computer Software Development",
+    degree: "Technology Degree in Internet Systems",
     school: "Centro Universitário FAM · São Paulo, Brazil",
     dates: "January 2021 – July 2023",
     languages: "Languages",
@@ -213,7 +213,7 @@ export const en: Dictionary = {
     location: "Indaiatuba, São Paulo, Brazil · Open to relocation",
   },
   footer: {
-    note: "Frontend engineering · Brazil & beyond",
+    note: "Software engineering · Indaiatuba, Brazil",
     top: "Back to top",
   },
   notFound: {
@@ -240,7 +240,7 @@ export const en: Dictionary = {
       imageAlt: "Core Web Vitals Playground homepage with a website analysis field and lab metrics, field data and actionable tips.",
       category: "Web performance",
       description:
-        "Understand not just how a website performs, but where to investigate next.",
+        "Compare website performance reports and use the Fix Impact Estimator to prioritize what to investigate.",
       problem:
         "Performance reports contain plenty of metrics, but turning them into a useful investigation requires context. This project brings PageSpeed Insights results, comparisons, and diagnostic suggestions into one interface.",
       approach:
@@ -273,7 +273,7 @@ export const en: Dictionary = {
       imageAlt: "ArchLens homepage with a repository input and an overview of its architecture-analysis workflow.",
       category: "Architecture & AI",
       description:
-        "Make a repository’s structure visible, from import relationships to architecture insights.",
+        "Explore a repository’s dependencies in an interactive graph, with optional AI analysis.",
       problem:
         "Understanding an unfamiliar repository means following imports, finding central modules, and separating structural evidence from interpretation. ArchLens brings those signals into an interactive graph and analysis view.",
       approach:
